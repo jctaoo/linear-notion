@@ -113,7 +113,7 @@ function SiteNav({ items }: { items: { label: string; href: string }[] }) {
   }, [items]);
 
   return (
-    <div className="sticky top-4 z-50">
+    <div className="sticky top-0 pt-4 z-50 bg-gradient-to-b from-background/80 via-background/60 to-transparent">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex w-full items-center justify-between rounded-full border px-4 py-2 shadow-lg backdrop-blur-xl supports-[backdrop-filter]:bg-background/40 bg-background/50">
           <Link href="#" className="group inline-flex items-center gap-2">
