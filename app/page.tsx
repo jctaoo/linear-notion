@@ -26,6 +26,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 import {
   Cloud,
@@ -51,12 +52,8 @@ const fadeIn = {
 };
 
 export default function Home() {
-  const [heroVariant, setHeroVariant] = useState<"A" | "B">("A");
-  const heroTitle = heroVariant === "A" ? "把 Notion 变成可治理的工程中枢" : "在 Notion 中实现 Linear 级的交付与复盘";
-  const heroSub =
-    heroVariant === "A"
-      ? "一键导入免费模板；托管 Cloud 或自部署（Vercel），自动记录完成项并同步 GitHub，生成可嵌入报表。"
-      : "免费模板 + 开源渲染；受控自动化直接在 Notion 中产出可嵌入报表。";
+  const heroTitle = "Stop manually updating Notion";
+  const heroSub = "A supercharged Notion template with Linear-inspired workflows. GitHub sync, live charts and more. All the boring stuff runs itself while you ship.";
   const navItems = useMemo(
     () => [
       { label: "功能", href: "#features" },
@@ -73,12 +70,7 @@ export default function Home() {
     <div className="min-h-screen">
       <SiteNav items={navItems} />
       <main className="pt-16">
-        <HeroSection
-          title={heroTitle}
-          sub={heroSub}
-          variant={heroVariant}
-          onVariantToggle={() => setHeroVariant((v) => (v === "A" ? "B" : "A"))}
-        />
+        <HeroSection title={heroTitle} sub={heroSub} />
         <Features />
         <DemoImmersive />
         <HowToStart />
@@ -173,25 +165,14 @@ function SiteNav({ items }: { items: { label: string; href: string }[] }) {
   );
 }
 
-function HeroSection({
-  title,
-  sub,
-  variant,
-  onVariantToggle,
-}: {
-  title: string;
-  sub: string;
-  variant: "A" | "B";
-  onVariantToggle: () => void;
-}) {
+function HeroSection({ title, sub }: { title: string; sub: string }) {
   return (
     <section id="hero" className="relative -mt-16 pt-16 overflow-hidden scroll-mt-24">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 py-20 md:grid-cols-2 md:py-28">
         <motion.div {...fadeIn}>
-          <Badge variant="secondary" className="mb-4">
-            开源 · 模板免费 · 受控自动化 · 推荐 Vercel
-          </Badge>
-          <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl">{title}</h1>
+          <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+            Stop <span className="text-primary line-through">manually</span> updating Notion status
+          </h1>
           <p className="mt-4 text-lg text-muted-foreground">{sub}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button size="lg">获取免费模板</Button>
@@ -200,15 +181,11 @@ function HeroSection({
               查看 Demo
             </Button>
           </div>
-          <div className="mt-3 text-xs text-muted-foreground">
-            开源 · 模板免费 · 推荐部署 Vercel · 托管版受控自动化（记录完成项、同步 GitHub）
-          </div>
-
-          <div className="mt-6 inline-flex items-center gap-2 text-xs text-muted-foreground">
-            <span>A/B：当前文案 {variant}</span>
-            <Button variant="outline" size="sm" onClick={onVariantToggle}>
-              切换
-            </Button>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Badge variant="secondary">Open source</Badge>
+            <Badge variant="secondary">Webhook powered</Badge>
+            <Badge variant="secondary">AI analytics</Badge>
+            <Badge variant="secondary">Deploy anywhere</Badge>
           </div>
         </motion.div>
 
@@ -241,7 +218,7 @@ function HeroSection({
               <div className="flex items-center gap-2 text-sm font-medium">Issue → Done → 完成记录 + GitHub 同步</div>
               <div className="mt-3 rounded-md border p-3 text-xs">
                 payload: {"{"} issue_id, event_type, timestamp, actor {"}"}
-              </div>
+        </div>
             </motion.div>
             <motion.div
               initial={{ y: 24, opacity: 0 }}
@@ -685,37 +662,110 @@ function TestimonialCard({
 function FAQ() {
   return (
     <motion.section {...fadeIn} className="mx-auto max-w-6xl px-6 py-20">
-      <h2 className="text-2xl font-semibold">常见问题（FAQ）</h2>
-      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <FAQItem
-          q="托管能否自定义 webhook？"
-          a="托管版不支持自定义目标；如需自定义，请选择自部署并在源码中修改 handler（mock）。"
-        />
-        <FAQItem
-          q="Issue 完成时会发生什么？"
-          a="服务会在“动态完成记录”数据库新增条目，并尝试同步 GitHub PR/Issue 状态到对应 Notion 条目（mock）。"
-        />
-        <FAQItem
-          q="表格图片如何嵌入 Notion？"
-          a="服务返回图片 URL，可直接在 Notion 的 Image 或 Embed 块中引用（mock）。"
-        />
-        <FAQItem
-          q="数据保留多久？隐私如何保障？"
-          a="托管版短期处理与缓存（默认保留期示例）；自部署由你自行控制（mock）。"
-        />
-      </div>
+      <h2 className="text-2xl font-semibold mb-8">FAQ</h2>
+      <Accordion
+        type="single"
+        collapsible
+        className="w-full divide-y rounded-2xl border bg-card"
+      >
+        <AccordionItem value="item-1" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            How is this different from a regular Notion template?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            It's not just a static template. It comes with built-in automation. With webhooks, you can automatically sync GitHub issues/PRs, generate live charts, and turn Notion into a real project management hub.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-2" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            Can I just use it as a pure Notion template?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            Yes. If you only want a structured project management setup, you can use it purely as a Notion template without any backend. But you'll miss out on automations like live syncing and charts.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-3" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            Do I have to use your Cloud? Can I self-host?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            You're free to choose. It's fully open source — deploy to Vercel with one click or host it in your own environment.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-4" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            Do I need to know how to code?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            Not at all. You can start with the ready-to-use template and our hosted Cloud service. If you're more technical, you can customize and self-host as you like.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-5" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            What integrations are supported?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            Right now, GitHub PRs and Issues are supported. We're working on expanding to more tools over time.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-6" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            How does the automation actually work?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            We provide webhook services. When an issue is closed or a PR is merged, the status updates in Notion automatically — no manual work required.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-7" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            What about data security?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            You can fully self-host so nothing leaves your environment. If you use our Cloud, we only handle the sync data needed for automation.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-8" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            How does this save me money compared to Notion or Linear?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            Notion's GitHub sync is locked behind their Business plan. Linear's free plan only allows 250 issues and comes with limits. Our solution is open source with optional paid hosting, so you don't need to get stuck paying for expensive upgrades.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-9" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            Who is this for?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            Teams who want to manage projects in Notion but crave Linear-style workflows. Perfect for dev and product teams who want the best of both worlds.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-10" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            Is the template really free?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            Yes. The template is free, and the backend is open source. You can use our hosted version or deploy it yourself.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-11" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            Does it include AI features?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            Yes. With AI analytics, you can generate insights and summaries directly from your charts and reports.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="item-12" className="px-4 md:px-6">
+          <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
+            What's next on the roadmap?
+          </AccordionTrigger>
+          <AccordionContent className="text-muted-foreground leading-7 md:text-base">
+            We're planning more workflow integrations (like Jira, Linear API), richer reporting, and more flexible webhook options.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </motion.section>
-  );
-}
-
-function FAQItem({ q, a }: { q: string; a: string }) {
-  return (
-    <Card className="rounded-2xl">
-      <CardHeader>
-        <CardTitle className="text-base">{q}</CardTitle>
-        <CardDescription>{a}</CardDescription>
-      </CardHeader>
-    </Card>
   );
 }
 
@@ -847,28 +897,28 @@ function SiteFooter() {
           </div>
           <div>
             <div className="text-sm font-medium">资源</div>
-              <ul className="mt-3 space-y-2">
-                <li>
-                  <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                    <Link href="#docs">文档</Link>
-                  </Button>
-                </li>
-                <li>
-                  <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                    <Link href="#">GitHub</Link>
-                  </Button>
-                </li>
-                <li>
-                  <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                    <Link href="#">隐私政策</Link>
-                  </Button>
-                </li>
-                <li>
-                  <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                    <Link href="#">联系我们</Link>
-                  </Button>
-                </li>
-              </ul>
+            <ul className="mt-3 space-y-2">
+              <li>
+                <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
+                  <Link href="#docs">文档</Link>
+                </Button>
+              </li>
+              <li>
+                <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
+                  <Link href="#">GitHub</Link>
+                </Button>
+              </li>
+              <li>
+                <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
+                  <Link href="#">隐私政策</Link>
+                </Button>
+              </li>
+              <li>
+                <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
+                  <Link href="#">联系我们</Link>
+                </Button>
+              </li>
+            </ul>
           </div>
           <div>
             <div className="text-sm font-medium">产品</div>
@@ -928,6 +978,6 @@ function SiteFooter() {
           </div>
         </div>
       </div>
-    </footer>
+      </footer>
   );
 }
