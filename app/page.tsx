@@ -53,7 +53,8 @@ const fadeIn = {
 
 export default function Home() {
   const heroTitle = "Stop manually updating Notion";
-  const heroSub = "A supercharged Notion template with Linear-inspired workflows. GitHub sync, live charts and more. All the boring stuff runs itself while you ship.";
+  const heroSub =
+    "A supercharged Notion template with Linear-inspired workflows. GitHub sync, live charts and more. All the boring stuff runs itself while you ship.";
   const navItems = useMemo(
     () => [
       { label: "功能", href: "#features" },
@@ -116,7 +117,7 @@ function SiteNav({ items }: { items: { label: string; href: string }[] }) {
             <span className="relative inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary shadow-sm ring-1 ring-primary/20 transition-transform group-hover:rotate-6">
               <Sparkles className="h-4 w-4" />
             </span>
-            <span className="font-semibold">linear-notion</span>
+            <span className="font-semibold">LinearNotion</span>
           </Link>
           <nav className="hidden items-center gap-2 md:flex">
             {items.map((item) => {
@@ -663,17 +664,14 @@ function FAQ() {
   return (
     <motion.section {...fadeIn} className="mx-auto max-w-6xl px-6 py-20">
       <h2 className="text-2xl font-semibold mb-8">FAQ</h2>
-      <Accordion
-        type="single"
-        collapsible
-        className="w-full divide-y rounded-2xl border bg-card"
-      >
+      <Accordion type="single" collapsible className="w-full divide-y rounded-2xl border bg-card">
         <AccordionItem value="item-1" className="px-4 md:px-6">
           <AccordionTrigger className="py-5 text-base md:text-lg font-semibold no-underline">
             How is this different from a regular Notion template?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            It's not just a static template. It comes with built-in automation. With webhooks, you can automatically sync GitHub issues/PRs, generate live charts, and turn Notion into a real project management hub.
+            It's not just a static template. It comes with built-in automation. With webhooks, you can automatically
+            sync GitHub issues/PRs, generate live charts, and turn Notion into a real project management hub.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-2" className="px-4 md:px-6">
@@ -681,7 +679,8 @@ function FAQ() {
             Can I just use it as a pure Notion template?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            Yes. If you only want a structured project management setup, you can use it purely as a Notion template without any backend. But you'll miss out on automations like live syncing and charts.
+            Yes. If you only want a structured project management setup, you can use it purely as a Notion template
+            without any backend. But you'll miss out on automations like live syncing and charts.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-3" className="px-4 md:px-6">
@@ -689,7 +688,8 @@ function FAQ() {
             Do I have to use your Cloud? Can I self-host?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            You're free to choose. It's fully open source — deploy to Vercel with one click or host it in your own environment.
+            You're free to choose. It's fully open source — deploy to Vercel with one click or host it in your own
+            environment.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-4" className="px-4 md:px-6">
@@ -697,7 +697,8 @@ function FAQ() {
             Do I need to know how to code?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            Not at all. You can start with the ready-to-use template and our hosted Cloud service. If you're more technical, you can customize and self-host as you like.
+            Not at all. You can start with the ready-to-use template and our hosted Cloud service. If you're more
+            technical, you can customize and self-host as you like.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-5" className="px-4 md:px-6">
@@ -713,7 +714,8 @@ function FAQ() {
             How does the automation actually work?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            We provide webhook services. When an issue is closed or a PR is merged, the status updates in Notion automatically — no manual work required.
+            We provide webhook services. When an issue is closed or a PR is merged, the status updates in Notion
+            automatically — no manual work required.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-7" className="px-4 md:px-6">
@@ -721,7 +723,8 @@ function FAQ() {
             What about data security?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            You can fully self-host so nothing leaves your environment. If you use our Cloud, we only handle the sync data needed for automation.
+            You can fully self-host so nothing leaves your environment. If you use our Cloud, we only handle the sync
+            data needed for automation.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-8" className="px-4 md:px-6">
@@ -729,7 +732,9 @@ function FAQ() {
             How does this save me money compared to Notion or Linear?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            Notion's GitHub sync is locked behind their Business plan. Linear's free plan only allows 250 issues and comes with limits. Our solution is open source with optional paid hosting, so you don't need to get stuck paying for expensive upgrades.
+            Notion's GitHub sync is locked behind their Business plan. Linear's free plan only allows 250 issues and
+            comes with limits. Our solution is open source with optional paid hosting, so you don't need to get stuck
+            paying for expensive upgrades.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-9" className="px-4 md:px-6">
@@ -737,7 +742,8 @@ function FAQ() {
             Who is this for?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            Teams who want to manage projects in Notion but crave Linear-style workflows. Perfect for dev and product teams who want the best of both worlds.
+            Teams who want to manage projects in Notion but crave Linear-style workflows. Perfect for dev and product
+            teams who want the best of both worlds.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-10" className="px-4 md:px-6">
@@ -745,7 +751,8 @@ function FAQ() {
             Is the template really free?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            Yes. The template is free, and the backend is open source. You can use our hosted version or deploy it yourself.
+            Yes. The template is free, and the backend is open source. You can use our hosted version or deploy it
+            yourself.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-11" className="px-4 md:px-6">
@@ -761,7 +768,8 @@ function FAQ() {
             What's next on the roadmap?
           </AccordionTrigger>
           <AccordionContent className="text-muted-foreground leading-7 md:text-base">
-            We're planning more workflow integrations (like Jira, Linear API), richer reporting, and more flexible webhook options.
+            We're planning more workflow integrations (like Jira, Linear API), richer reporting, and more flexible
+            webhook options.
           </AccordionContent>
         </AccordionItem>
       </Accordion>
@@ -891,71 +899,71 @@ function SiteFooter() {
               <span className="relative inline-flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary shadow-sm ring-1 ring-primary/20">
                 <Sparkles className="h-4 w-4" />
               </span>
-              linear-notion
+              LinearNotion
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">把 Notion 变成可治理的工程中枢（mock）</p>
+            <p className="mt-3 text-sm text-muted-foreground">A supercharged Notion template with automation.</p>
           </div>
           <div>
-            <div className="text-sm font-medium">资源</div>
+            <div className="text-sm font-medium">Resources</div>
             <ul className="mt-3 space-y-2">
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#docs">文档</Link>
+                  <Link href="#docs">Docs</Link>
                 </Button>
               </li>
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#">GitHub</Link>
+                  <Link href="https://github.com/">GitHub</Link>
                 </Button>
               </li>
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#">隐私政策</Link>
+                  <Link href="#">Privacy Policy</Link>
                 </Button>
               </li>
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#">联系我们</Link>
+                  <Link href="#">Contact</Link>
                 </Button>
               </li>
             </ul>
           </div>
           <div>
-            <div className="text-sm font-medium">产品</div>
+            <div className="text-sm font-medium">Product</div>
             <ul className="mt-3 space-y-2">
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#demo">Demo</Link>
+                  <Link href="#examples">Examples</Link>
                 </Button>
               </li>
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#cloud">Cloud</Link>
+                  <Link href="#compare">Compare</Link>
                 </Button>
               </li>
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#selfhost">自部署</Link>
+                  <Link href="#start">Start</Link>
                 </Button>
               </li>
             </ul>
           </div>
           <div>
-            <div className="text-sm font-medium">操作</div>
+            <div className="text-sm font-medium">Actions</div>
             <ul className="mt-3 space-y-2">
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#">获取免费模板</Link>
+                  <Link href="#start">Get the template</Link>
                 </Button>
               </li>
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#">部署到 Vercel</Link>
+                  <Link href="#">Deploy to Vercel</Link>
                 </Button>
               </li>
               <li>
                 <Button asChild variant="link" className="h-auto p-0 text-sm text-muted-foreground">
-                  <Link href="#">联系我们</Link>
+                  <Link href="#">Contact</Link>
                 </Button>
               </li>
             </ul>
@@ -963,7 +971,7 @@ function SiteFooter() {
         </div>
         <Separator className="my-8" />
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
-          <div>© {new Date().getFullYear()} linear-notion · MIT License</div>
+          <div>© {new Date().getFullYear()} LinearNotion · MIT License</div>
           <div className="flex items-center gap-3">
             <Button asChild variant="link" className="h-auto p-0 text-xs text-muted-foreground">
               <Link href="#" className="flex items-center gap-1">
@@ -973,7 +981,7 @@ function SiteFooter() {
             </Button>
             <span className="text-muted-foreground">|</span>
             <Button asChild variant="link" className="h-auto p-0 text-xs text-muted-foreground">
-              <Link href="#">联系我们</Link>
+              <Link href="#">Contact</Link>
             </Button>
           </div>
         </div>

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "linear-notion — 把 Notion 变成可治理的工程中枢（免费模板 + 托管 & 自部署）",
+  title: "LinearNotion — 把 Notion 变成可治理的工程中枢（免费模板 + 托管 & 自部署）",
   description:
     "一键导入免费 Notion 模板；使用开源表格渲染与受控自动化（托管 cloud 或 自部署 Vercel），自动记录完成项并同步 GitHub 状态，生成可嵌入的报表图像。",
 };
