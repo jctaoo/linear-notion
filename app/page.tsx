@@ -42,6 +42,9 @@ import {
   Github,
   Table2,
   BookOpen,
+  Sun,
+  Moon,
+  Laptop,
 } from "lucide-react";
 
 const fadeIn = {
@@ -973,6 +976,8 @@ function SiteFooter() {
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
           <div>© {new Date().getFullYear()} LinearNotion · MIT License</div>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <span className="text-muted-foreground">|</span>
             <Button asChild variant="link" className="h-auto p-0 text-xs text-muted-foreground">
               <Link href="#" className="flex items-center gap-1">
                 <Github className="h-3 w-3" />
@@ -987,5 +992,50 @@ function SiteFooter() {
         </div>
       </div>
       </footer>
+  );
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<"system" | "light" | "dark">(() => {
+    if (typeof window === "undefined") return "system";
+    const saved = window.localStorage.getItem("ln-theme");
+    return (saved as "system" | "light" | "dark") || "system";
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const apply = (t: "system" | "light" | "dark") => {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const effective = t === "system" ? (prefersDark ? "dark" : "light") : t;
+      if (effective === "dark") root.classList.add("dark");
+      else root.classList.remove("dark");
+      window.localStorage.setItem("ln-theme", t);
+    };
+    apply(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const handler = () => {
+      setTheme((t) => (t === "system" ? "system" : t));
+    };
+    mq.addEventListener?.("change", handler);
+    return () => mq.removeEventListener?.("change", handler);
+  }, []);
+
+  function cycleTheme() {
+    setTheme((prev) => (prev === "system" ? "light" : prev === "light" ? "dark" : "system"));
+  }
+
+  const Icon = theme === "light" ? Sun : theme === "dark" ? Moon : Laptop;
+  const label = theme === "light" ? "Light" : theme === "dark" ? "Dark" : "System";
+
+  return (
+    <Button variant="outline" size="sm" onClick={cycleTheme} className="h-7 gap-1 px-2">
+      <Icon className="h-3.5 w-3.5" />
+      <span className="sr-only">Toggle theme</span>
+      <span className="hidden sm:inline">{label}</span>
+    </Button>
   );
 }
