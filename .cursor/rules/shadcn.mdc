@@ -1,0 +1,9 @@
+---
+description: shadcn component workflow
+globs: components/ui/**
+---
+# shadcn Component Policy
+
+- Always add shadcn components via `pnpm dlx shadcn@latest add <component>`.
+- Never hand-craft or scaffold shadcn components manually; rely on the CLI output.
+- Re-run the CLI command to regenerate a component when updates are needed instead of modifying generated files by hand whenever possible.
